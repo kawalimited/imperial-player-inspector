@@ -99,7 +99,7 @@ export function parseStatisticsJson(raw: RawMinecraftStatistics): {
       count: countsByKey.get(cat.key) ?? 0,
     }));
 
-  for (const [key, count] of countsByKey.entries()) {
+  for (const [key, count] of Array.from(countsByKey.entries())) {
     if (!CATEGORY_LABEL_MAP.has(key)) {
       orderedCategories.push({
         key,
